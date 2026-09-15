@@ -1,5 +1,7 @@
 # FindMyIDKE
 
+A platform for reporting, finding, and reconnecting lost identification documents in Kenya. 🇰🇪
+
 FindMyIDKE is a document recovery platform for reporting lost or found IDs and other personal documents.
 
 ## Features
