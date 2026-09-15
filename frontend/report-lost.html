@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Lost | FindMyIDKE</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f172a, #111827 35%, #1e293b);
+        color: #e5e7eb;
+      }
+      .container {
+        width: min(900px, 90vw);
+        margin: 60px auto;
+        background: rgba(17, 24, 39, 0.85);
+        border: 1px solid #334155;
+        border-radius: 20px;
+        padding: 32px;
+      }
+      h1 { margin-top: 0; }
+      form { display: grid; gap: 18px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      label { display: grid; gap: 8px; font-weight: 600; }
+      input, select, textarea, button {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid #475569;
+        font-size: 1rem;
+      }
+      input, select, textarea { background: #111827; color: white; }
+      textarea { min-height: 140px; resize: vertical; }
+      button {
+        background: #2563eb; color: white;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .messages { list-style: none; padding: 0; margin: 0 0 18px; }
+      .messages li { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.6); border-radius: 8px; padding: 10px 12px; color: #d1fae5; }
+      @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Report a lost document</h1>
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit report</button>
+      </form>
+    </div>
+  </body>
+</html>

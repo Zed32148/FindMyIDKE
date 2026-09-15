@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search | FindMyIDKE</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f172a, #111827 35%, #1e293b);
+        color: #e5e7eb;
+      }
+      .container {
+        width: min(1000px, 90vw);
+        margin: 60px auto;
+      }
+      .search-box {
+        background: rgba(17, 24, 39, 0.82);
+        border: 1px solid #334155;
+        border-radius: 18px;
+        padding: 24px;
+        margin-bottom: 24px;
+      }
+      .search-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+      }
+      input, button {
+        padding: 14px 16px;
+        border-radius: 10px;
+        border: 1px solid #475569;
+        font-size: 1rem;
+      }
+      input { background: #111827; color: white; }
+      button {
+        background: #3b82f6;
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .results {
+        display: grid;
+        gap: 18px;
+      }
+      .result {
+        background: rgba(17, 24, 39, 0.82);
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 22px;
+      }
+      .result h3 { margin-top: 0; }
+      .meta {
+        color: #cbd5e1;
+        margin-bottom: 14px;
+      }
+      @media (max-width: 700px) {
+        .search-row { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="search-box">
+        <h1>Search for a document</h1>
+        <form method="get" class="search-row">
+          <input name="q" type="text" value="{{ query|default:'' }}" placeholder="Search by name, ID number, or keyword" />
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+      <div class="results">
+        {% if lost_reports or found_reports %}
+          {% for report in lost_reports %}
+            <article class="result">
+              <h3>Lost report: {{ report.full_name }}</h3>
+              <div class="meta">Document: {{ report.document_type }} • Last seen: {{ report.last_seen_location }}</div>
+              <p>{{ report.details }}</p>
+            </article>
+          {% endfor %}
+
+          {% for report in found_reports %}
+            <article class="result">
+              <h3>Found report: {{ report.finder_name }}</h3>
+              <div class="meta">Document: {{ report.document_type }} • Found at: {{ report.found_location }}</div>
+              <p>{{ report.description }}</p>
+            </article>
+          {% endfor %}
+        {% else %}
+          <article class="result">
+            <h3>No matching records found</h3>
+            <p>No lost or found document reports match your search yet.</p>
+          </article>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>
